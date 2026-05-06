@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Katalog Buku Interaktif</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+<header class="hero">
+    <div class="hero-content slide-up">
+        <h1>Selamat Datang di Katalog Buku</h1>
+        <p>Temukan buku terbaik untuk segala usia dengan tampilan interaktif dan penuh warna.</p>
+        <div class="hero-buttons">
+            <a href="#koleksi" class="btn btn-primary">Jelajahi Koleksi</a>
+            <a href="#rak" class="btn btn-secondary">Lihat Rak</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="section-overview fade-in" id="koleksi">
+        <div class="section-header">
+            <h2><i class="fas fa-book-open"></i> Koleksi Unggulan</h2>
+            <p>Gunakan filter genre untuk menemukan buku yang cocok.</p>
+        </div>
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">Semua</button>
+            <button class="filter-btn" data-filter="Fiksi">Fiksi</button>
+            <button class="filter-btn" data-filter="Pelajaran">Pelajaran</button>
+            <button class="filter-btn" data-filter="Komik">Komik</button>
+        </div>
+        <div class="grid-cards" id="bukuContainer">
+            <div th:each="buku : ${bukuList}" class="card buku-card clickable" 
+                 th:data-jenis="${buku.jenis}"
+                 th:data-image="${buku.imageUrl}"
+                 th:data-judul="${buku.judul}"
+                 th:data-penulis="${buku.penulis}"
+                 th:data-tags="${#strings.arrayJoin(buku.genreTags, ',')}"
+                 th:data-subgenre="${buku.subGenre}"
+                 th:data-rekomendasi-usia="${buku.rekomendasiUsia}"
+                 th:data-mata-pelajaran="${buku.mataPelajaran}"
+                 th:data-tingkat-kelas="${buku.tingkatKelas}"
+                 th:data-ilustrator="${buku.ilustrator}"
+                 th:data-volume="${buku.volume}">
+                <div class="card-image">
+                    <img th:src="${buku.imageUrl}" th:alt="${buku.judul}" />
+                </div>
+                <div class="card-body">
+                    <span class="card-type" th:text="${buku.jenis}"></span>
+                    <h3 th:text="${buku.judul}"></h3>
+                    <p class="author"><i class="fas fa-user"></i> <span th:text="${buku.penulis}"></span></p>
+                    <div class="tags">
+                        <span th:each="tag : ${buku.genreTags}" th:text="${tag}"></span>
+                    </div>
+                    <div class="detail-buku">
+                        <span th:if="${buku.jenis == 'Fiksi'}">Subgenre: <strong th:text="${buku.subGenre}"></strong></span>
+                        <span th:if="${buku.jenis == 'Pelajaran'}">Mata Pelajaran: <strong th:text="${buku.mataPelajaran}"></strong></span>
+                        <span th:if="${buku.jenis == 'Komik'}">Ilustrator: <strong th:text="${buku.ilustrator}"></strong></span>
+                        <span th:if="${buku.jenis != 'Fiksi' and buku.jenis != 'Pelajaran' and buku.jenis != 'Komik'}">Detail lainnya</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-rak fade-in" id="rak">
+        <div class="section-header">
+            <h2><i class="fas fa-warehouse"></i> Tata Letak Rak Buku</h2>
+            <p th:text="${keteranganRak}"></p>
+        </div>
+        <div class="rak-grid">
+            <div th:each="baris, rowStat : ${rakBuku}" class="rak-row">
+                <div th:each="slot : ${baris}" class="rak-slot slide-up">
+                    <i class="fas fa-box-open"></i>
+                    <span th:text="${slot}"></span>
+                </div>
+            </div>
+        </div>
+        <div class="rak-note">
+            <i class="fas fa-star"></i> Rak terpopuler: <strong th:text="${rakTerpopuler}"></strong>
+        </div>
+    </section>
+</main>
+
+<footer class="footer fade-in">
+    <p><i class="fas fa-heart"></i> Aplikasi Katalog Buku dibuat untuk tugas kuliah dengan konsep Inheritance dan Arrays.</p>
+</footer>
+
+<div class="modal-overlay" id="bookModalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="modalClose" aria-label="Tutup detail buku"><i class="fas fa-times"></i></button>
+        <div class="modal-inner">
+            <div class="modal-image">
+                <img id="modalImage" src="" alt="Gambar buku" />
+            </div>
+            <div class="modal-content">
+                <span class="modal-type" id="modalType"></span>
+                <h2 id="modalTitle"></h2>
+                <p class="modal-author"><i class="fas fa-user"></i> <span id="modalAuthor"></span></p>
+                <div class="modal-tags" id="modalTags"></div>
+                <div class="modal-details" id="modalDetails"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/scripts.js}"></script>
+</body>
+</html>
